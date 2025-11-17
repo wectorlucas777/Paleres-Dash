@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paletas de Cores para Dashboards</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Define a fonte padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Define as variáveis CSS que serão atualizadas via JS */
+        :root {
+            --palette-bg: #F4F7FE;
+            --palette-card: #FFFFFF;
+            --palette-text: #1A202C;
+            --palette-text-light: #718096;
+            --palette-accent1: #4A90E2;
+            --palette-accent2: #50E3C2;
+            --palette-accent3: #F5A623;
+            --palette-border: #E2E8F0;
+        }
+
+        /* Estilos para o layout de exemplo do dashboard */
+        .dashboard-preview {
+            background-color: var(--palette-bg);
+            color: var(--palette-text);
+            border-color: var(--palette-border);
+        }
+        .dash-card, .dash-header, .dash-sidebar {
+            background-color: var(--palette-card);
+            border-color: var(--palette-border);
+        }
+        .dash-text-main { color: var(--palette-text); }
+        .dash-text-light { color: var(--palette-text-light); }
+        
+        /* Cores de destaque para gráficos e botões */
+        .dash-accent1 { background-color: var(--palette-accent1); }
+        .dash-accent2 { background-color: var(--palette-accent2); }
+        .dash-accent3 { background-color: var(--palette-accent3); }
+        .dash-accent1-text { color: var(--palette-accent1); }
+        .dash-accent2-text { color: var(--palette-accent2); }
+        .dash-accent3-text { color: var(--palette-accent3); }
+        .dash-button {
+            background-color: var(--palette-accent1);
+            color: white; /* Assumindo que o acento principal é escuro o suficiente */
+        }
+        .dash-button:hover {
+            opacity: 0.85;
+        }
+        
+        /* Botão da paleta ativa */
+        .palette-button.active {
+            background-color: #3B82F6; /* Azul fixo para UI */
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-100 text-gray-900">
+
+    <div class="flex flex-col lg:flex-row min-h-screen">
+        <!-- Barra Lateral: Lista de Paletas -->
+        <aside class="w-full lg:w-72 bg-white shadow-lg p-6 flex-shrink-0">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6">Paletas</h1>
+            <nav id="palette-list" class="space-y-2">
+                <!-- Botões da paleta serão injetados aqui -->
+            </nav>
+        </aside>
+
+        <!-- Conteúdo Principal: Preview e Cores -->
+        <main class="flex-1 p-6 lg:p-10 overflow-auto">
+            <header class="mb-8">
+                <h2 id="palette-name" class="text-4xl font-bold text-gray-900"></h2>
+                <p class="text-lg text-gray-600 mt-1">Veja um exemplo de layout e copie os códigos de cor abaixo.</p>
+            </header>
+
+            <!-- 1. Exemplo de Layout do Dashboard -->
+            <section class="mb-10">
+                <h3 class="text-2xl font-semibold mb-4">Exemplo de Layout</h3>
+                
+                <!-- O container do dashboard usa as variáveis CSS -->
+                <div class="dashboard-preview w-full h-[600px] rounded-2xl shadow-xl border overflow-hidden flex transition-colors duration-300">
+                    
+                    <!-- Sidebar Falsa -->
+                    <div class="dash-sidebar w-20 lg:w-56 p-5 hidden sm:block border-r transition-colors duration-300">
+                        <div class="w-10 h-10 rounded-full dash-accent1 mb-8"></div>
+                        <div class="space-y-4">
+                            <div class="h-4 rounded bg-gray-300" style="background-color: var(--palette-text-light); opacity: 0.3;"></div>
+                            <div class="h-4 rounded bg-gray-400 w-4/5" style="background-color: var(--palette-text-light); opacity: 0.6;"></div>
+                            <div class="h-4 rounded bg-gray-300 w-3/5" style="background-color: var(--palette-text-light); opacity: 0.3;"></div>
+                            <div class="h-4 rounded bg-gray-300" style="background-color: var(--palette-text-light); opacity: 0.3;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Conteúdo Principal do Dashboard -->
+                    <div class="flex-1 flex flex-col">
+                        <!-- Header Falso -->
+                        <header class="dash-header h-20 p-6 flex items-center justify-between border-b transition-colors duration-300 flex-shrink-0">
+                            <div class="w-1/3">
+                                <h4 class="text-xl font-semibold dash-text-main">Dashboard</h4>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <button class="dash-button px-4 py-2 rounded-lg text-sm font-medium transition-opacity duration-200 hidden md:block">
+                                    Adicionar Widget
+                                </button>
+                                <div class="w-10 h-10 rounded-full bg-gray-300" style="background-color: var(--palette-text-light); opacity: 0.5;"></div>
+                            </div>
+                        </header>
+                        
+                        <!-- Widgets/Cartões Falsos -->
+                        <div class="p-6 lg:p-8 flex-1 overflow-auto space-y-6">
+                            <!-- Linha 1: Cards de KPI -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="dash-card p-5 rounded-xl border shadow-sm transition-colors duration-300">
+                                    <span class="text-sm font-medium dash-text-light">Vendas Totais</span>
+                                    <p class="text-3xl font-bold mt-1 dash-text-main">R$ 128.450</p>
+                                    <span class="text-sm dash-accent2-text font-semibold mt-2 flex items-center">
+                                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L6.03 8.83a.75.75 0 11-1.06-1.06l4.25-4.25a.75.75 0 011.06 0l4.25 4.25a.75.75 0 11-1.06 1.06L10.75 5.612V16.25A.75.75 0 0110 17z" clip-rule="evenodd" /></svg>
+                                        12.5%
+                                    </span>
+                                </div>
+                                <div class="dash-card p-5 rounded-xl border shadow-sm transition-colors duration-300">
+                                    <span class="text-sm font-medium dash-text-light">Novos Clientes</span>
+                                    <p class="text-3xl font-bold mt-1 dash-text-main">1.204</p>
+                                    <span class="text-sm dash-accent2-text font-semibold mt-2 flex items-center">
+                                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L6.03 8.83a.75.75 0 11-1.06-1.06l4.25-4.25a.75.75 0 011.06 0l4.25 4.25a.75.75 0 11-1.06 1.06L10.75 5.612V16.25A.75.75 0 0110 17z" clip-rule="evenodd" /></svg>
+                                        8.2%
+                                    </span>
+                                </div>
+                                <div class="dash-card p-5 rounded-xl border shadow-sm transition-colors duration-300">
+                                    <span class="text-sm font-medium dash-text-light">Taxa de Rejeição</span>
+                                    <p class="text-3xl font-bold mt-1 dash-text-main">23.4%</p>
+                                    <span class="text-sm dash-accent3-text font-semibold mt-2 flex items-center">
+                                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.638l3.22-3.22a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.72 11.28a.75.75 0 111.06-1.06l3.22 3.22V3.75A.75.75 0 0110 3z" clip-rule="evenodd" /></svg>
+                                        1.1%
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Linha 2: Gráfico Falso -->
+                            <div class="dash-card p-5 rounded-xl border shadow-sm transition-colors duration-300 h-64 flex flex-col">
+                                <h5 class="text-lg font-semibold dash-text-main mb-4">Vendas por Mês</h5>
+                                <div class="flex-1 flex items-end space-x-2 lg:space-x-4 px-2">
+                                    <div class="dash-accent1 w-1/12 rounded-t-lg" style="height: 40%"></div>
+                                    <div class="dash-accent1 w-1/12 rounded-t-lg" style="height: 60%"></div>
+                                    <div class="dash-accent1 w-1/12 rounded-t-lg" style="height: 50%"></div>
+                                    <div class="dash-accent2 w-1/12 rounded-t-lg" style="height: 75%"></div>
+                                    <div class="dash-accent2 w-1/12 rounded-t-lg" style="height: 80%"></div>
+                                    <div class="dash-accent2 w-1/12 rounded-t-lg" style="height: 65%"></div>
+                                    <div class="dash-accent1 w-1/12 rounded-t-lg" style="height: 55%"></div>
+                                    <div class="dash-accent1 w-1/12 rounded-t-lg" style="height: 70%"></div>
+                                    <div class="dash-accent1 w-1/12 rounded-t-lg" style="height: 90%"></div>
+                                    <div class="dash-accent3 w-1/12 rounded-t-lg" style="height: 60%"></div>
+                                    <div class="dash-accent1 w-1/12 rounded-t-lg" style="height: 70%"></div>
+                                    <div class="dash-accent1 w-1/12 rounded-t-lg" style="height: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Lista de Cores -->
+            <section>
+                <h3 class="text-2xl font-semibold mb-4">Cores da Paleta</h3>
+                <div id="color-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <!-- Cores serão injetadas aqui -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Popup de "Copiado!" -->
+    <div id="copy-popup" class="fixed bottom-10 right-10 bg-gray-900 text-white px-5 py-3 rounded-lg shadow-xl transition-all duration-300 translate-y-10 opacity-0">
+        Cor copiada para a área de transferência!
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- DADOS DAS PALETAS ---
+
+            const palettes = [
+                {
+                    name: "Moderno Corporativo",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#F4F7FE" },
+                        { name: "Cartões/Widgets", hex: "#FFFFFF" },
+                        { name: "Bordas/Divisórias", hex: "#E2E8F0" },
+                        { name: "Texto Principal", hex: "#1A202C" },
+                        { name: "Texto Secundário", hex: "#718096" },
+                        { name: "Acento Principal", hex: "#4A90E2" },
+                        { name: "Acento Secundário", hex: "#50E3C2" },
+                        { name: "Destaque/Alerta", hex: "#F5A623" }
+                    ]
+                },
+                {
+                    name: "Modo Escuro (Dark Mode)",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#1A202C" },
+                        { name: "Cartões/Widgets", hex: "#2D3748" },
+                        { name: "Bordas/Divisórias", hex: "#4A5568" },
+                        { name: "Texto Principal", hex: "#F7FAFC" },
+                        { name: "Texto Secundário", hex: "#A0AEC0" },
+                        { name: "Acento Principal", hex: "#38B2AC" },
+                        { name: "Acento Secundário", hex: "#9F7AEA" },
+                        { name: "Destaque/Alerta", hex: "#ED8936" }
+                    ]
+                },
+                {
+                    name: "Vibrante Analítico",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#F9F9F9" },
+                        { name: "Cartões/Widgets", hex: "#FFFFFF" },
+                        { name: "Bordas/Divisórias", hex: "#EAEAEA" },
+                        { name: "Texto Principal", hex: "#222222" },
+                        { name: "Texto Secundário", hex: "#555555" },
+                        { name: "Acento Principal", hex: "#FF6B6B" },
+                        { name: "Acento Secundário", hex: "#4ECDC4" },
+                        { name: "Destaque/Alerta", hex: "#FFC107" }
+                    ]
+                },
+                {
+                    name: "Natural e Calmo",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#FBFBFB" },
+                        { name: "Cartões/Widgets", hex: "#FFFFFF" },
+                        { name: "Bordas/Divisórias", hex: "#F0F0F0" },
+                        { name: "Texto Principal", hex: "#3D4852" },
+                        { name: "Texto Secundário", hex: "#8795A1" },
+                        { name: "Acento Principal", hex: "#48BB78" },
+                        { name: "Acento Secundário", hex: "#81E6D9" },
+                        { name: "Destaque/Alerta", hex: "#F6E05E" }
+                    ]
+                },
+                {
+                    name: "Tecnologia (High-Tech)",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#0F172A" },
+                        { name: "Cartões/Widgets", hex: "#1E293B" },
+                        { name: "Bordas/Divisórias", hex: "#334155" },
+                        { name: "Texto Principal", hex: "#E2E8F0" },
+                        { name: "Texto Secundário", hex: "#94A3B8" },
+                        { name: "Acento Principal", hex: "#38BDF8" },
+                        { name: "Acento Secundário", hex: "#A78BFA" },
+                        { name: "Destaque/Alerta", hex: "#F43F5E" }
+                    ]
+                },
+                {
+                    name: "Financeiro Elegante",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#FDFDFD" },
+                        { name: "Cartões/Widgets", hex: "#FFFFFF" },
+                        { name: "Bordas/Divisórias", hex: "#EFEFEF" },
+                        { name: "Texto Principal", hex: "#0A1931" },
+                        { name: "Texto Secundário", hex: "#5B6A82" },
+                        { name: "Acento Principal", hex: "#004AAD" },
+                        { name: "Acento Secundário", hex: "#B8860B" },
+                        { name: "Destaque/Alerta", hex: "#D9A200" }
+                    ]
+                },
+                {
+                    name: "Saúde (Healthcare)",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#F5FAFF" },
+                        { name: "Cartões/Widgets", hex: "#FFFFFF" },
+                        { name: "Bordas/Divisórias", hex: "#E6F0FA" },
+                        { name: "Texto Principal", hex: "#2C3E50" },
+                        { name: "Texto Secundário", hex: "#7F8C8D" },
+                        { name: "Acento Principal", hex: "#007BFF" },
+                        { name: "Acento Secundário", hex: "#28A745" },
+                        { name: "Destaque/Alerta", hex: "#FFC107" }
+                    ]
+                },
+                {
+                    name: "E-commerce Varejo",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#F9F9F9" },
+                        { name: "Cartões/Widgets", hex: "#FFFFFF" },
+                        { name: "Bordas/Divisórias", hex: "#EEEEEE" },
+                        { name: "Texto Principal", hex: "#111111" },
+                        { name: "Texto Secundário", hex: "#666666" },
+                        { name: "Acento Principal", hex: "#E63946" },
+                        { name: "Acento Secundário", hex: "#457B9D" },
+                        { name: "Destaque/Alerta", hex: "#FCA311" }
+                    ]
+                },
+                {
+                    name: "Pastel Suave",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#FEFBF6" },
+                        { name: "Cartões/Widgets", hex: "#FFFFFF" },
+                        { name: "Bordas/Divisórias", hex: "#F3F0E9" },
+                        { name: "Texto Principal", hex: "#5D576B" },
+                        { name: "Texto Secundário", hex: "#9B93A8" },
+                        { name: "Acento Principal", hex: "#A0D2DB" },
+                        { name: "Acento Secundário", hex: "#F7CACA" },
+                        { name: "Destaque/Alerta", hex: "#F7EAB4" }
+                    ]
+                },
+                {
+                    name: "Monocromático Focado",
+                    colors: [
+                        { name: "Fundo Principal", hex: "#F8F9FA" },
+                        { name: "Cartões/Widgets", hex: "#FFFFFF" },
+                        { name: "Bordas/Divisórias", hex: "#DEE2E6" },
+                        { name: "Texto Principal", hex: "#212529" },
+                        { name: "Texto Secundário", hex: "#6C757D" },
+                        { name: "Acento Principal", hex: "#0D6EFD" },
+                        { name: "Acento Secundário", hex: "#6C757D" },
+                        { name: "Destaque/Alerta", hex: "#FD7E14" }
+                    ]
+                }
+            ];
+
+            // --- MAPEAMENTO DE CORES PARA VARIÁVEIS CSS ---
+            
+            // Isso torna o sistema flexível.
+            // Os nomes das cores no JSON são mapeados para as variáveis CSS usadas no layout.
+            const colorVarMap = {
+                "Fundo Principal": "--palette-bg",
+                "Cartões/Widgets": "--palette-card",
+                "Texto Principal": "--palette-text",
+                "Texto Secundário": "--palette-text-light",
+                "Acento Principal": "--palette-accent1",
+                "Acento Secundário": "--palette-accent2",
+                "Destaque/Alerta": "--palette-accent3",
+                "Bordas/Divisórias": "--palette-border"
+            };
+
+            // --- ELEMENTOS DO DOM ---
+            const paletteListEl = document.getElementById('palette-list');
+            const paletteNameEl = document.getElementById('palette-name');
+            const colorListEl = document.getElementById('color-list');
+            const copyPopupEl = document.getElementById('copy-popup');
+
+            let currentPaletteIndex = 0;
+            let popupTimer;
+
+            // --- FUNÇÕES ---
+
+            /**
+             * Renderiza a lista de botões de paletas na barra lateral.
+             */
+            function renderPaletteList() {
+                paletteListEl.innerHTML = ''; // Limpa a lista
+                palettes.forEach((palette, index) => {
+                    const button = document.createElement('button');
+                    button.className = `palette-button w-full text-left px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors duration-200 ${index === currentPaletteIndex ? 'active' : ''}`;
+                    button.textContent = palette.name;
+                    button.dataset.index = index;
+                    
+                    button.addEventListener('click', () => {
+                        selectPalette(index);
+                    });
+                    
+                    paletteListEl.appendChild(button);
+                });
+            }
+
+            /**
+             * Seleciona e exibe uma nova paleta.
+             * @param {number} index - O índice da paleta a ser exibida.
+             */
+            function selectPalette(index) {
+                currentPaletteIndex = index;
+                const palette = palettes[index];
+
+                // Atualiza o título
+                paletteNameEl.textContent = palette.name;
+
+                // Atualiza as variáveis CSS globais
+                const rootStyle = document.documentElement.style;
+                palette.colors.forEach(color => {
+                    const cssVar = colorVarMap[color.name];
+                    if (cssVar) {
+                        rootStyle.setProperty(cssVar, color.hex);
+                    }
+                });
+
+                // Renderiza os swatches de cores
+                renderColorSwatches(palette.colors);
+
+                // Atualiza o botão ativo
+                document.querySelectorAll('.palette-button').forEach((btn, btnIndex) => {
+                    btn.classList.toggle('active', btnIndex === index);
+                });
+            }
+
+            /**
+             * Renderiza os cartões com as amostras de cores.
+             * @param {Array<object>} colors - A lista de cores da paleta.
+             */
+            function renderColorSwatches(colors) {
+                colorListEl.innerHTML = ''; // Limpa a lista
+                colors.forEach(color => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex items-center justify-between';
+                    
+                    card.innerHTML = `
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-lg border border-gray-200 mr-4" style="background-color: ${color.hex}"></div>
+                            <div>
+                                <div class="font-semibold text-gray-800">${color.name}</div>
+                                <code class="text-sm text-gray-600">${color.hex}</code>
+                            </div>
+                        </div>
+                        <button 
+                            class="copy-btn text-sm font-medium bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-md transition-colors duration-200"
+                            data-hex="${color.hex}">
+                            Copiar
+                        </button>
+                    `;
+                    colorListEl.appendChild(card);
+                });
+            }
+            
+            /**
+             * Copia um texto para a área de transferência.
+             * Usa document.execCommand para compatibilidade em iframes.
+             * @param {string} text - O texto a ser copiado.
+             */
+            function copyToClipboard(text, buttonEl) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed'; // Fora da tela
+                textarea.style.opacity = 0;
+                document.body.appendChild(textarea);
+                
+                textarea.select();
+                textarea.setSelectionRange(0, 99999); // Para mobile
+
+                try {
+                    document.execCommand('copy');
+                    
+                    // Feedback visual no botão
+                    const originalText = buttonEl.textContent;
+                    buttonEl.textContent = 'Copiado!';
+                    buttonEl.classList.add('bg-green-100', 'text-green-700');
+                    
+                    // Feedback visual no popup
+                    showCopyPopup();
+
+                    setTimeout(() => {
+                        buttonEl.textContent = originalText;
+                        buttonEl.classList.remove('bg-green-100', 'text-green-700');
+                    }, 2000);
+
+                } catch (err) {
+                    console.error('Falha ao copiar texto: ', err);
+                }
+
+                document.body.removeChild(textarea);
+            }
+
+            /**
+             * Mostra o popup de "Copiado!" no canto da tela.
+             */
+            function showCopyPopup() {
+                clearTimeout(popupTimer); // Cancela o timer anterior se houver
+                
+                copyPopupEl.classList.remove('translate-y-10', 'opacity-0');
+                copyPopupEl.classList.add('translate-y-0', 'opacity-100');
+
+                popupTimer = setTimeout(() => {
+                    copyPopupEl.classList.add('translate-y-10', 'opacity-0');
+                    copyPopupEl.classList.remove('translate-y-0', 'opacity-100');
+                }, 2500);
+            }
+
+            // --- INICIALIZAÇÃO E EVENTOS ---
+
+            // Delegação de evento para os botões "Copiar"
+            colorListEl.addEventListener('click', (e) => {
+                const button = e.target.closest('.copy-btn');
+                if (button) {
+                    const hexToCopy = button.dataset.hex;
+                    copyToClipboard(hexToCopy, button);
+                }
+            });
+
+            // Inicia o app
+            renderPaletteList();
+            selectPalette(0); // Seleciona a primeira paleta por padrão
+
+        });
+    </script>
+</body>
+</html>
